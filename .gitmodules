@@ -10,3 +10,12 @@
 [submodule "modules/umbf"]
 	path = modules/umbf
 	url = ../umbf.git
+[submodule "modules/3rd-party/OpenImageIO"]
+	path = modules/3rd-party/OpenImageIO
+	url = https://github.com/AcademySoftwareFoundation/OpenImageIO.git
+[submodule "modules/3rd-party/robin-map"]
+	path = modules/3rd-party/robin-map
+	url = https://github.com/Tessil/robin-map.git
+[submodule "modules/3rd-party/libheif"]
+	path = modules/3rd-party/libheif
+	url = https://github.com/strukturag/libheif.git

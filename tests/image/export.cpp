@@ -9,7 +9,7 @@ void test_image_export()
     test_environment env;
     create_test_environment(env);
 
-    auto p = acul::path(env.data_dir) / "image.umia";
+    auto p = acul::path(env.data_dir) / "image.png";
     auto loader = aecl::image::get_importer_by_path(p);
     assert(loader);
     acul::vector<umbf::Image2D> images;
@@ -31,10 +31,6 @@ void test_image_export()
     // HDR
     hdr::Params hdrp(inp);
     assert(hdr::save(op / "image_export.hdr", hdrp));
-
-    // HEIF
-    heif::Params heifp(inp);
-    assert(heif::save(op / "image_export.heif", heifp));
 
     // JPEG
     jpeg::Params jpegp(inp);

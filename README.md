@@ -13,7 +13,7 @@ UMBF data structures are used as an intermediate representation for imported and
 - BMP
 - GIF
 - HDR
-- HEIF
+- HEIF (import only)
 - JPEG
 - OpenEXR
 - PNG
@@ -38,13 +38,20 @@ UMBF data structures are used as an intermediate representation for imported and
 
 ### External packages
 These are system libraries that must be available at build time:
-- [OpenImageIO](https://openimageio.readthedocs.io/)
+- Raster codec dependencies required by the bundled OpenImageIO build (OpenEXR, TIFF, JPEG, PNG and the enabled optional codecs).
+
+OpenImageIO is built from the pinned submodule with FFmpeg disabled.
+The bundled libheif build disables x264, x265, FFmpeg and external plugin loading.
+HEIF/AVIF images are supported for import.
 
 ### Bundled submodules
 
 - [acbt](https://repos.wusikijeronii.me/app3d/acbt)
 - [acul](https://repos.wusikijeronii.me/app3d/acul)
 - [umbf](https://repos.wusikijeronii.me/app3d/umbf)
+- [OpenImageIO](https://github.com/AcademySoftwareFoundation/OpenImageIO)
+- [libheif](https://github.com/strukturag/libheif)
+- [robin-map](https://github.com/Tessil/robin-map)
 - [earcut](https://github.com/mapbox/earcut)
 
 ## License

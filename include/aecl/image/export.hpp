@@ -77,26 +77,6 @@ namespace aecl::image
         AECL_EXPORT bool save(const acul::string &path, Params &hp);
     } // namespace hdr
 
-    namespace heif
-    {
-        struct Params : OIIOParams
-        {
-            umbf::Image2D image;
-            int compression; // Quality can be 1-100, with 100 meaning lossless
-
-            Params(const umbf::Image2D &image, int compression = 100)
-                : OIIOParams(
-                      {FormatFlagBits::bit8 | FormatFlagBits::alpha | FormatFlagBits::multilayer,
-                       {umbf::ImageFormat::Type::uint, umbf::ImageFormat::Type::none, umbf::ImageFormat::Type::none}}),
-                  image(image),
-                  compression(compression)
-            {
-            }
-        };
-
-        AECL_EXPORT bool save(const acul::string &path, Params &hp);
-    } // namespace heif
-
     namespace jpeg
     {
         struct Params : OIIOParams

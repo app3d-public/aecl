@@ -5,7 +5,7 @@ set(TEST_LIBRARIES
     acul
     umbf
     aecl
-    ${OPENIMAGEIO_LIBRARIES}
+    OpenImageIO
 )
 
 set(TEST_DATA_DIR "${CMAKE_CURRENT_SOURCE_DIR}/data")

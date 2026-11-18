@@ -94,7 +94,7 @@ namespace aecl::image
     public:
         HEIFLoader()
             : OIIOLoader(
-                  {FormatFlagBits::bit8 | FormatFlagBits::alpha | FormatFlagBits::multilayer,
+                  {FormatFlagBits::bit8 | FormatFlagBits::alpha | FormatFlagBits::multilayer | FormatFlagBits::read_only,
                    {::umbf::ImageFormat::Type::uint, ::umbf::ImageFormat::Type::none, ::umbf::ImageFormat::Type::none}})
         {
         }

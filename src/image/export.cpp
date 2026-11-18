@@ -101,27 +101,6 @@ namespace aecl::image
         return out->close();
     }
 
-    bool heif::save(const acul::string &path, Params &hp)
-    {
-        acul::unique_ptr<void> tmp;
-        void *pixels = hp.image.pixels;
-        ::umbf::ImageFormat dst_format = {hp.format.format_types[0], 1};
-        size_t dst_channels = hp.image.channels.size() > 3 ? 4 : 3;
-        if (!is_image_equals(hp.image, dst_format, dst_channels))
-        {
-            pixels = ::umbf::convert_image(hp.image, dst_format, dst_channels);
-            tmp = acul::unique_ptr<void>(pixels); // Release on call end
-        }
-        auto *c_path = path.c_str();
-        std::unique_ptr<OIIO::ImageOutput> out = OIIO::ImageOutput::create(c_path);
-        OIIO::ImageSpec spec(hp.image.width, hp.image.height, dst_channels, OIIO::TypeDesc::UINT8);
-        auto comp_attr = acul::format("heic:%d", hp.compression);
-        spec.attribute("Compression", comp_attr.c_str());
-        if (!out->open(c_path, spec) || !out->write_image(OIIO::TypeDesc::UINT8, hp.image.pixels))
-            return oiio_error(hp, out.get());
-        return out->close();
-    }
-
     bool jpeg::save(const acul::string &path, Params &jp)
     {
         acul::unique_ptr<void> tmp;
