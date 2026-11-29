@@ -22,7 +22,7 @@ namespace aecl::scene
             export_normals = 0x80,
             export_triangulated = 0x100
         };
-        using flag_bitmask = std::true_type;
+        using flag_bitmask = acul::true_type;
     };
 
     using MeshExportFlags = acul::flags<MeshExportFlagBits>;

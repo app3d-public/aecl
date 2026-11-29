@@ -1,3 +1,6 @@
+#include <acul/memory/unique_ptr.hpp>
+#include <acul/algorithm.hpp>
+#include <acul/utility.hpp>
 #include <acul/functional/unique_function.hpp>
 #include <acul/hash/hl_hashmap.hpp>
 #include <acul/io/fs/file.hpp>
@@ -77,7 +80,7 @@ namespace aecl::scene::obj
         else vertex.normal = face.normal;
         auto &vgv = groups[vertex_group_id].vertices;
         auto it =
-            std::find_if(vgv.begin(), vgv.end(), [&m, &vertex](u32 index) { return m.vertices[index] == vertex; });
+            acul::find_if(vgv.begin(), vgv.end(), [&m, &vertex](u32 index) { return m.vertices[index] == vertex; });
         if (it == vgv.end())
         {
             vgv.emplace_back(m.vertices.size());
@@ -163,14 +166,14 @@ namespace aecl::scene::obj
                     images.emplace_back();
                     auto &image = images.back();
                     create_asset_structure(image, umbf::sign_block::format::target);
-                    image.blocks.push_back(std::move(target));
+                    image.blocks.push_back(acul::move(target));
                 }
                 mat->albedo.textured = true;
                 mat->albedo.texture_id = it->second;
             }
             auto &mat_rc = materials[i];
             create_asset_structure(mat_rc, umbf::sign_block::format::material);
-            mat_rc.blocks.push_back(std::move(mat));
+            mat_rc.blocks.push_back(acul::move(mat));
             mat_rc.blocks.push_back(acul::make_unique<umbf::MaterialBinding>(generator(), mat_it->first));
         }
     }
@@ -261,7 +264,7 @@ namespace aecl::scene::obj
                             continue;
                         }
                         auto &assignments = binding->assignments;
-                        if (std::find(assignments.begin(), assignments.end(), g) == assignments.end())
+                        if (acul::find(assignments.begin(), assignments.end(), g) == assignments.end())
                             assignments.push_back(g);
                     }
                 }
@@ -294,7 +297,7 @@ namespace aecl::scene::obj
                         meta->mat_id = it->second;
                         for (; f < (int)data.f.size() && data.f[f].index < m_next; ++f)
                             meta->faces.push_back(f - group.start_index);
-                        objects[gr].blocks.push_back(std::move(meta));
+                        objects[gr].blocks.push_back(acul::move(meta));
                     }
                 }
             }
@@ -360,7 +363,7 @@ namespace aecl::scene::obj
             auto &object = _objects.back();
             create_asset_structure(object, umbf::sign_block::format::none);
             object.blocks.push_back(acul::make_unique<umbf::ObjectInfo>(acul::id_gen()(), group.name));
-            object.blocks.push_back(std::move(group.mesh));
+            object.blocks.push_back(acul::move(group.mesh));
         }
     }
 
@@ -372,7 +375,7 @@ namespace aecl::scene::obj
         acul::path mtl_path = acul::path(_path).parent_path() / _ctx->mtllib;
         if (!parse_mtl(mtl_path, mtl_materials))
         {
-            _error = "Failed to read mtl file";
+            _error = "failed to read mtl file";
             return acul::op_result(ACUL_OP_READ_ERROR, AECL_OP_DOMAIN, AECL_OP_CODE_MATERIAL_ERROR);
         }
         acul::hl_hashmap<acul::string, int> mat_map;

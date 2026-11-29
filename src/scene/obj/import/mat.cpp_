@@ -367,7 +367,7 @@ namespace aecl::scene::obj
         {
             token += 7;
             Material material{acul::strip_controls(token)};
-            materials.push_back(std::move(material));
+            materials.push_back(acul::move(material));
             ++mat_index;
         }
         else if (token[0] == 'K')

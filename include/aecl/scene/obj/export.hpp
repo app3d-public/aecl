@@ -1,5 +1,8 @@
 #pragma once
 
+#include <acul/io/ofstream.hpp>
+#include <acul/io/ostream.hpp>
+#include <acul/type_traits.hpp>
 #include <acul/hash/hl_hashmap.hpp>
 #include <acul/op_result.hpp>
 #include <acul/string/sstream.hpp>
@@ -22,7 +25,7 @@ namespace aecl::scene::obj
             object_policy_objects = 0x2, // Exporting objects with 'o' flag
             materials_pbr = 0x4          // Using PBR materials workflow
         };
-        using flag_bitmask = std::true_type;
+        using flag_bitmask = acul::true_type;
     };
 
     using ObjExportFlags = acul::flags<ObjExportFlagBits>;
@@ -66,9 +69,9 @@ namespace aecl::scene::obj
         AECL_NO_EXPORT bool write_texture(acul::stringstream &os, const acul::string &token, u64 texture_id);
 
         AECL_NO_EXPORT bool write_material(const umbf::MaterialBinding *material_info, const umbf::Material *material,
-                            std::ostream &os);
-        AECL_NO_EXPORT bool write_mtllib_info(std::ofstream &mtl_stream, acul::stringstream &obj_stream);
-        AECL_NO_EXPORT bool write_mtl(std::ofstream &stream);
+                            acul::ostream &os);
+        AECL_NO_EXPORT bool write_mtllib_info(acul::ofstream &mtl_stream, acul::stringstream &obj_stream);
+        AECL_NO_EXPORT bool write_mtl(acul::ofstream &stream);
         AECL_NO_EXPORT u32 write_object(const Asset &object, acul::stringstream &stream);
     };
 } // namespace aecl::scene::obj

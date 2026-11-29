@@ -1,3 +1,7 @@
+#include <acul/memory/shared_ptr.hpp>
+#include <acul/memory/unique_ptr.hpp>
+#include <acul/cstring.hpp>
+#include <acul/utility.hpp>
 #include <aecl/image/import.hpp>
 #include <aecl/scene/obj/export.hpp>
 #include "../env.hpp"
@@ -39,14 +43,14 @@ void test_obj_export_texgen()
     aecl::Asset embedded;
     embedded.header.type_sign = umbf::sign_block::format::image;
     embedded.blocks.push_back(acul::make_unique<umbf::Image2D>(*image));
-    exporter.textures[0] = std::move(embedded);
+    exporter.textures[0] = acul::move(embedded);
     assert(exporter.save().success());
     auto *loader = aecl::image::get_importer_by_path(path / "tex" / "export_origin_texture_0.png");
     assert(loader);
     acul::vector<umbf::Image2D> restored;
     assert(loader->load(path / "tex" / "export_origin_texture_0.png", restored));
     assert(restored.size() == 1u && restored[0].size() == sizeof(pixels));
-    assert(std::memcmp(restored[0].pixels, pixels, sizeof(pixels)) == 0);
+    assert(acul::memcmp(restored[0].pixels, pixels, sizeof(pixels)) == 0);
     for (auto &layer : restored) layer.release_pixels();
     acul::release(loader);
 }

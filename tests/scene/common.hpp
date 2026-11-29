@@ -1,5 +1,7 @@
 #pragma once
 
+#include <acul/memory/unique_ptr.hpp>
+#include <acul/utility.hpp>
 #include <aecl/scene/export.hpp>
 #include <umbf/ext/image/image.hpp>
 #include <umbf/ext/material/material.hpp>
@@ -23,6 +25,6 @@ inline aecl::Asset target_texture(const acul::string &url)
     auto target = acul::make_unique<umbf::Target>();
     target->header.type_sign = umbf::sign_block::format::image;
     target->url = url;
-    resource.blocks.push_back(std::move(target));
+    resource.blocks.push_back(acul::move(target));
     return resource;
 }

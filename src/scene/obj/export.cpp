@@ -1,14 +1,15 @@
+#include <cinttypes>
+#include <acul/memory/shared_ptr.hpp>
+#include <acul/algorithm.hpp>
 #include <acul/io/fs/file.hpp>
 #include <acul/io/fs/path.hpp>
 #include <acul/string/string.hpp>
+#include <acul/utility.hpp>
 #include <aecl/image/export.hpp>
 #include <aecl/scene/obj/export.hpp>
 #include <aecl/status.hpp>
-#include <fstream>
-#include <inttypes.h>
 #include <oneapi/tbb/parallel_for.h>
 #include <umbf/ext/material/utils.hpp>
-#include "umbf/ext/scene/scene.hpp"
 
 namespace aecl::scene::obj
 {
@@ -17,9 +18,9 @@ namespace aecl::scene::obj
         if (flags & MeshExportFlagBits::transform_reverse_x) pos.x = -pos.x;
         if (flags & MeshExportFlagBits::transform_reverse_y) pos.y = -pos.y;
         if (flags & MeshExportFlagBits::transform_reverse_z) pos.z = -pos.z;
-        if (flags & MeshExportFlagBits::transform_swap_xy) std::swap(pos.x, pos.y);
-        if (flags & MeshExportFlagBits::transform_swap_xz) std::swap(pos.x, pos.z);
-        if (flags & MeshExportFlagBits::transform_swap_yz) std::swap(pos.y, pos.z);
+        if (flags & MeshExportFlagBits::transform_swap_xy) acul::swap(pos.x, pos.y);
+        if (flags & MeshExportFlagBits::transform_swap_xz) acul::swap(pos.x, pos.z);
+        if (flags & MeshExportFlagBits::transform_swap_yz) acul::swap(pos.y, pos.z);
     }
 
     void Exporter::write_vertices(umbf::mesh::Geometry &geometry, const acul::vector<umbf::mesh::VertexGroup> &groups,
@@ -54,7 +55,7 @@ namespace aecl::scene::obj
         if ((mesh_flags & MeshExportFlagBits::transform_reverse_x) ||
             (mesh_flags & MeshExportFlagBits::transform_reverse_y) ||
             (mesh_flags & MeshExportFlagBits::transform_reverse_z))
-            for (auto &face : geometry.faces) std::reverse(face.vertices.begin(), face.vertices.end());
+            for (auto &face : geometry.faces) acul::reverse(face.vertices.begin(), face.vertices.end());
     }
 
     void Exporter::write_triangles(umbf::mesh::Mesh *meta, acul::stringstream &os, const acul::vector<u32> &faces,
@@ -253,7 +254,7 @@ namespace aecl::scene::obj
         return true;
     }
 
-    void write_default_material(std::ofstream &os, bool use_pbr)
+    void write_default_material(acul::ofstream &os, bool use_pbr)
     {
         acul::stringstream mat_block;
         mat_block << "newmtl default\n";
@@ -271,7 +272,7 @@ namespace aecl::scene::obj
     }
 
     bool Exporter::write_material(const umbf::MaterialBinding *material_info, const umbf::Material *material,
-                                  std::ostream &os)
+                                  acul::ostream &os)
     {
         acul::stringstream mat_block;
         mat_block << "newmtl " << material_info->name << "\n";
@@ -298,7 +299,7 @@ namespace aecl::scene::obj
         return true;
     }
 
-    bool Exporter::write_mtllib_info(std::ofstream &mtl_stream, acul::stringstream &obj_stream)
+    bool Exporter::write_mtllib_info(acul::ofstream &mtl_stream, acul::stringstream &obj_stream)
     {
         if (material_flags != MaterialExportFlags::none)
         {
@@ -306,7 +307,7 @@ namespace aecl::scene::obj
             mtl_stream.open(mtl_path.c_str());
             if (!mtl_stream.is_open())
             {
-                _error = acul::format("Failed to write mtl file. Error: %s", std::strerror(errno));
+                _error = acul::format("Failed to write mtl file. Error: %s", strerror(errno));
                 return false;
             }
             else
@@ -369,8 +370,8 @@ namespace aecl::scene::obj
                     mesh = static_cast<umbf::mesh::Mesh *>(block.get());
                     break;
                 case umbf::sign_block::material_range:
-                    assignes.push_back(acul::make_shared<umbf::MaterialRange>(
-                        *static_cast<umbf::MaterialRange *>(block.get())));
+                    assignes.push_back(
+                        acul::make_shared<umbf::MaterialRange>(*static_cast<umbf::MaterialRange *>(block.get())));
                     break;
             }
         }
@@ -387,8 +388,8 @@ namespace aecl::scene::obj
         write_vertices(geometry, vertex_groups, stream);
         acul::vector<acul::shared_ptr<umbf::MaterialRange>> assignes_attr;
         auto default_mat_id_it =
-            std::find_if(assignes.begin(), assignes.end(),
-                         [](const acul::shared_ptr<umbf::MaterialRange> &range) { return range->faces.empty(); });
+            acul::find_if(assignes.begin(), assignes.end(),
+                          [](const acul::shared_ptr<umbf::MaterialRange> &range) { return range->faces.empty(); });
         u64 default_mat_id = default_mat_id_it == assignes.end() ? 0 : (*default_mat_id_it)->mat_id;
         umbf::filter_material_assignments(assignes, geometry.faces.size(), default_mat_id, assignes_attr);
         u32 op_code = 0;
@@ -420,7 +421,7 @@ namespace aecl::scene::obj
         return op_code;
     }
 
-    bool Exporter::write_mtl(std::ofstream &stream)
+    bool Exporter::write_mtl(acul::ofstream &stream)
     {
         if (material_flags == MaterialExportFlags::none) return true;
         if (!stream) return false;
@@ -442,8 +443,8 @@ namespace aecl::scene::obj
         _vn_map.clear();
         _all_materials_exist = true;
         acul::stringstream ss;
-        ss << "# App3D ECL OBJ Exporter\n";
-        std::ofstream mtl_stream;
+        ss << "# AECL OBJ Exporter\n";
+        acul::ofstream mtl_stream;
         u32 op_code = write_mtllib_info(mtl_stream, ss) ? 0 : AECL_OP_CODE_MATERIAL_ERROR;
         for (auto &object : objects)
             if (!object.blocks.empty()) op_code |= write_object(object, ss);

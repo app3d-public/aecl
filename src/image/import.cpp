@@ -1,3 +1,6 @@
+#include <acul/memory/unique_ptr.hpp>
+#include <acul/cstddef.hpp>
+#include <acul/utility.hpp>
 #include <acul/functional/unique_function.hpp>
 #include <acul/hash/hashmap.hpp>
 #include <acul/io/fs/path.hpp>
@@ -12,7 +15,7 @@ namespace aecl::image
         acul::unique_function<bool(const std::unique_ptr<OIIO::ImageInput> &, int, int, void *, size_t)> load_handler,
         umbf::Image2D &info)
     {
-        info.pixels = acul::mem_allocator<std::byte>::allocate(info.size());
+        info.pixels = acul::mem_allocator<acul::byte>::allocate(info.size());
         return load_handler(inp, subimage, info.channels.size(), info.pixels, info.size());
     }
 
@@ -55,7 +58,7 @@ namespace aecl::image
                 };
             }
             info.format = image_format;
-            load_image(inp, subimage, std::move(load_handler), info);
+            load_image(inp, subimage, acul::move(load_handler), info);
             images.push_back(info);
         }
         inp->close();
@@ -87,7 +90,7 @@ namespace aecl::image
             umbf::close_read_descriptor(asset);
             return false;
         }
-        images.push_back(std::move(*image));
+        images.push_back(acul::move(*image));
         umbf::close_read_descriptor(asset);
         return true;
     }

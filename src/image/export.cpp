@@ -1,3 +1,5 @@
+#include <acul/memory/unique_ptr.hpp>
+#include <acul/algorithm.hpp>
 #include <acul/log.hpp>
 #include <aecl/image/export.hpp>
 #include <umbf/ext/image/utils.hpp>
@@ -139,8 +141,8 @@ namespace aecl::image
         u32 max_width = 0, max_height = 0;
         for (const auto &image : op.images)
         {
-            max_width = std::max(max_width, image.width);
-            max_height = std::max(max_height, image.height);
+            max_width = acul::max(max_width, image.width);
+            max_height = acul::max(max_height, image.height);
         }
         ::umbf::ImageFormat dst_format = {op.format.format_types[dst_bit / 2], dst_bit};
         const OIIO::TypeDesc dst_type = umbf_format_to_oiio(dst_format);

@@ -1,3 +1,4 @@
+#include <acul/utility.hpp>
 #include <aecl/scene/obj/import.hpp>
 #include <umbf/ext/material/material.hpp>
 #include <umbf/ext/scene/scene.hpp>
@@ -51,7 +52,7 @@ void test_obj_import()
     assert(importer.images().empty());
 
     // Imported resources have one owner and can be transferred without cloning their blocks.
-    auto retained = std::move(importer.objects().at(0u));
+    auto retained = acul::move(importer.objects().at(0u));
     assert(!retained.blocks.empty());
 
     importer.clear();

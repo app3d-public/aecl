@@ -1,3 +1,6 @@
+#include <acul/memory/shared_ptr.hpp>
+#include <acul/memory/unique_ptr.hpp>
+#include <acul/utility.hpp>
 #include <aecl/scene/obj/export.hpp>
 #include "../env.hpp"
 #include "common.hpp"
@@ -23,7 +26,7 @@ void test_obj_export_texture()
     acul::string texture;
     create_default_texture(texture, env.data_dir);
     auto resource = target_texture(texture);
-    exporter.textures.push_back(std::move(resource));
+    exporter.textures.push_back(acul::move(resource));
 
     auto state = exporter.save();
     assert(state.success());
@@ -37,7 +40,7 @@ void test_obj_export_texture()
     assert(exporter.error().find("Unresolved texture target") != acul::string::npos);
     exporter.textures[0] = target_texture(texture);
     auto target_asset = target_texture(texture);
-    exporter.textures[0].blocks.push_back(std::move(target_asset.blocks.front()));
+    exporter.textures[0].blocks.push_back(acul::move(target_asset.blocks.front()));
     assert(!exporter.save().success());
     assert(exporter.error().find("Multiple texture targets") != acul::string::npos);
     exporter.textures.clear();

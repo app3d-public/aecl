@@ -1,3 +1,4 @@
+#include <acul/cstring.hpp>
 #include <aecl/image/export.hpp>
 #include <aecl/image/import.hpp>
 #include "../env.hpp"
@@ -72,7 +73,7 @@ void test_image_export()
     const auto &restored = restored_images.front();
     assert(restored.width == inp.width && restored.height == inp.height && restored.channels == inp.channels &&
            restored.format == inp.format && restored.size() == inp.size());
-    assert(std::memcmp(restored.pixels, inp.pixels, inp.size()) == 0);
+    assert(acul::memcmp(restored.pixels, inp.pixels, inp.size()) == 0);
     restored_images.front().release_pixels();
     acul::release(umbf_loader);
 

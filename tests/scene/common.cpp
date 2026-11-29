@@ -1,4 +1,7 @@
 #include "common.hpp"
+#include <acul/memory/shared_ptr.hpp>
+#include <acul/memory/unique_ptr.hpp>
+#include <acul/utility.hpp>
 #include <aecl/image/export.hpp>
 #include <umbf/version.h>
 
@@ -123,7 +126,7 @@ void create_materials(acul::vector<aecl::Asset> &materials)
     aecl::Asset asset;
     asset.blocks.push_back(acul::make_unique<umbf::Material>(*mat));
     asset.blocks.push_back(acul::make_unique<umbf::MaterialBinding>(*meta));
-    materials.push_back(std::move(asset));
+    materials.push_back(acul::move(asset));
 }
 
 void create_generated_texture(acul::string &tex, const acul::path &tex_folder)

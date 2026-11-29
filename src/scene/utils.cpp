@@ -1,3 +1,4 @@
+#include <acul/algorithm.hpp>
 #include <acul/hash/hashset.hpp>
 #include <aecl/scene/utils.hpp>
 #include <amal/common.hpp>
@@ -86,8 +87,8 @@ namespace aecl::utils
 
         if (!is_polygon_ccw(projected))
         {
-            std::reverse(projected.begin(), projected.end());
-            std::reverse(vertex_indices.begin(), vertex_indices.end());
+            acul::reverse(projected.begin(), projected.end());
+            acul::reverse(vertex_indices.begin(), vertex_indices.end());
         }
         using Polygon = acul::vector<acul::vector<Vertex2D>>;
         auto mapped = mapbox::earcut<u32, Polygon>({projected});

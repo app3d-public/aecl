@@ -1,3 +1,5 @@
+#include <acul/memory/shared_ptr.hpp>
+#include <acul/memory/unique_ptr.hpp>
 #include <aecl/scene/obj/export.hpp>
 #include <umbf/version.h>
 #include "../env.hpp"
