@@ -63,8 +63,8 @@ namespace aecl::scene::obj
             face.vertices.emplace_back(vertex_group_id, static_cast<u32>(m.vertices.size()));
             m.vertices.emplace_back(data.v[current].value);
             auto &vertex = m.vertices.back();
-            if (vtn.y != 0 && (int)data.vt.size() > vtn.y) vertex.uv = data.vt[vtn.y - 1].value;
-            vertex.normal = vtn.z != 0 && (int)data.vn.size() > vtn.z ? data.vn[vtn.z - 1].value : face.normal;
+            if (vtn.y > 0 && static_cast<size_t>(vtn.y) <= data.vt.size()) vertex.uv = data.vt[vtn.y - 1].value;
+            vertex.normal = vtn.z > 0 && (int)data.vn.size() >= vtn.z ? data.vn[vtn.z - 1].value : face.normal;
             m.aabb.min = amal::min(m.aabb.min, vertex.pos);
             m.aabb.max = amal::max(m.aabb.max, vertex.pos);
         }
@@ -75,8 +75,8 @@ namespace aecl::scene::obj
                             acul::vector<VertexGroup> &groups, const amal::ivec3 &vtn, Geometry &m, Face &face)
     {
         Vertex vertex{data.v[current].value};
-        if (vtn.y != 0 && (int)data.vt.size() > vtn.y) vertex.uv = data.vt[vtn.y - 1].value;
-        if (vtn.z != 0 && (int)data.vn.size() > vtn.z) vertex.normal = data.vn[vtn.z - 1].value;
+        if (vtn.y > 0 && static_cast<size_t>(vtn.y) <= data.vt.size()) vertex.uv = data.vt[vtn.y - 1].value;
+        if (vtn.z > 0 && (int)data.vn.size() >= vtn.z) vertex.normal = data.vn[vtn.z - 1].value;
         else vertex.normal = face.normal;
         auto &vgv = groups[vertex_group_id].vertices;
         auto it =

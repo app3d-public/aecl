@@ -3,7 +3,7 @@
 #include <acul/algorithm.hpp>
 #include <acul/io/fs/file.hpp>
 #include <acul/io/fs/path.hpp>
-#include <acul/string/string.hpp>
+#include <acul/string/utils.hpp>
 #include <acul/utility.hpp>
 #include <aecl/image/export.hpp>
 #include <aecl/scene/obj/export.hpp>

@@ -35,6 +35,12 @@ void test_obj_import()
     // All six quads must produce two triangles. Front and back have normals
     // parallel to Z and guard the projection-basis regression.
     assert(mesh && mesh->geometry.indices.size() == 36u);
+    // The first corner of each face references the last vt in cube.obj.
+    for (const auto &face : mesh->geometry.faces)
+    {
+        const auto uv = mesh->geometry.vertices[face.vertices.front().vertex].uv;
+        assert(uv.x == 1.0f && uv.y == 0.0f);
+    }
 
     auto &material_rc = importer.materials().at(0u);
     assert(material_rc.header.type_sign == umbf::sign_block::format::material);
